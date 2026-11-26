@@ -13,8 +13,8 @@ export class Input {
     await expect(this.inputLoc).toBeVisible({ visible: visible })
   }
 
-  async fill(text: string): Promise<void> {
-    await this.inputLoc.fill(text)
+  async fill(text: string | number): Promise<void> {
+    await this.inputLoc.fill(String(text))
   }
 
   async clear(): Promise<void> {

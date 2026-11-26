@@ -4,9 +4,9 @@ export class Button {
   page: Page
   buttonLoc: Locator
 
-  constructor(page: Page, dataTestId: string /* "test-123" */) {
+  constructor(page: Page, dataTestId: string, className?: string /* "test-123" */) {
     this.page = page
-    this.buttonLoc = page.getByTestId(dataTestId)
+    this.buttonLoc = className ? page.locator(`${className}`) : page.getByTestId(dataTestId)
   }
 
   async click(): Promise<void> {
