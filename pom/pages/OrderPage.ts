@@ -1,6 +1,7 @@
 import { Locator, Page } from '@playwright/test'
 import { Button } from '../atoms/Button'
 import { Input } from '../atoms/Input'
+import { SERVICE_URL } from '../../config/env-data'
 
 export class OrderPage {
   readonly page: Page
@@ -29,5 +30,9 @@ export class OrderPage {
 
   async getOrderId(): Promise<number> {
     return Number((await (this.notificationPopupText.innerText())).split(':')[1].trim())
+  }
+
+  async goto(): Promise<void> {
+    await this.page.goto(SERVICE_URL);
   }
 }
